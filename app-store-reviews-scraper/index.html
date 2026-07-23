@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Scrape App Store &amp; Google Play Reviews (No API Key)</title>
+<meta name="description" content="Export iOS App Store and Google Play reviews in bulk. Search by keyword or provide app IDs directly. Up to 500 reviews per app, no API key needed.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://dbott23.github.io/app-store-reviews-scraper/">
+</head>
+<body>
+
+<header>
+  <a href="/">dbott23 / actors</a>
+  <span class="sep">/</span>
+  <a href="/app-store-reviews-scraper/">App Store &amp; Google Play Reviews Scraper</a>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>How to scrape App Store and Google Play reviews</h1>
+    <p>Export iOS and Android app reviews in bulk — no API key, no App Store Connect account, no code. Search by keyword or provide app IDs directly. Up to 500 reviews per app per run.</p>
+    <a class="cta" href="https://apify.com/dbott23/appstore-reviews-scraper" target="_blank" rel="noopener">Try it free on Apify →</a>
+    <a class="cta-secondary" href="https://github.com/dbott23/appstore-reviews-scraper" target="_blank" rel="noopener">View source</a>
+  </div>
+
+  <h2>Why scrape app store reviews?</h2>
+  <p>Neither Apple nor Google offers a public reviews API. Apple's Search Ads API requires a paid developer account with extra permissions. Google Play's API is limited to apps you own. Scraping gives you:</p>
+  <ul>
+    <li>Your own app's reviews without App Store Connect rate limits</li>
+    <li>Competitor app reviews for product intelligence</li>
+    <li>Review data for sentiment analysis, NPS tracking, or ASO research</li>
+    <li>Historical snapshots you can store and trend over time</li>
+  </ul>
+
+  <h2>Use cases</h2>
+  <div class="usecases">
+    <div class="usecase">
+      <strong>App Store Optimization (ASO)</strong>
+      <span>Find keywords users naturally use in reviews to improve your listing copy</span>
+    </div>
+    <div class="usecase">
+      <strong>Competitor intelligence</strong>
+      <span>Monitor what users hate about rival apps — features to prioritize in your roadmap</span>
+    </div>
+    <div class="usecase">
+      <strong>Sentiment analysis</strong>
+      <span>Feed reviews into NLP pipelines to classify bugs, feature requests, praise</span>
+    </div>
+    <div class="usecase">
+      <strong>Reputation monitoring</strong>
+      <span>Schedule weekly runs to catch new 1-star reviews before they spike</span>
+    </div>
+  </div>
+
+  <h2>What data you get</h2>
+  <pre><code>{
+  "store":       "apple",
+  "appId":       "324684580",
+  "appName":     "Spotify: Music and Podcasts",
+  "country":     "us",
+  "reviewId":    "12345678901",
+  "title":       "Best music app",
+  "text":        "I use this every single day. The recommendations are spot on.",
+  "rating":      5,
+  "author":      "username123",
+  "version":     "9.1.66",
+  "date":        "2026-06-20T10:00:00",
+  "thumbsUp":    null,
+  "replyText":   null,
+  "url":         "https://apps.apple.com/us/app/spotify/id324684580"
+}</code></pre>
+  <p>Google Play reviews include <code>thumbsUp</code> (helpful votes) and <code>replyText</code> (developer reply). Apple reviews include <code>title</code> and <code>version</code>.</p>
+
+  <h2>How to find your app IDs</h2>
+  <p><strong>Apple App Store:</strong> Go to the app's page and look at the URL:<br>
+  <code>apps.apple.com/us/app/spotify/id<strong>324684580</strong></code> — the number after <code>id</code> is your App Store ID.</p>
+  <p><strong>Google Play:</strong> Go to the app's page and look at the URL:<br>
+  <code>play.google.com/store/apps/details?id=<strong>com.spotify.music</strong></code> — the value after <code>id=</code> is your package name.</p>
+
+  <h2>How to run it</h2>
+  <ol>
+    <li>Go to the <a href="https://apify.com/dbott23/appstore-reviews-scraper" target="_blank" rel="noopener">Apify Store listing</a></li>
+    <li>Click <strong>Try for free</strong></li>
+    <li>Enter search terms (Apple) or app/package IDs (both stores)</li>
+    <li>Set <code>maxReviewsPerApp</code> (default 100, max 500)</li>
+    <li>Run and download as CSV, JSON, or Excel</li>
+  </ol>
+
+  <h2>Input options</h2>
+  <table>
+    <tr><th>Field</th><th>Description</th></tr>
+    <tr><td><code>searchTerms</code></td><td>Keywords to search the Apple App Store (e.g. <code>["spotify"]</code>). Returns top 3 matching apps per term.</td></tr>
+    <tr><td><code>appleAppIds</code></td><td>Numeric Apple App Store IDs (e.g. <code>["324684580"]</code>)</td></tr>
+    <tr><td><code>googlePlayIds</code></td><td>Google Play package names (e.g. <code>["com.spotify.music"]</code>)</td></tr>
+    <tr><td><code>country</code></td><td>Two-letter country code (default: <code>us</code>)</td></tr>
+    <tr><td><code>maxReviewsPerApp</code></td><td>1–500 reviews per app (default: 100)</td></tr>
+    <tr><td><code>sortBy</code></td><td><code>newest</code> (default) or <code>helpful</code></td></tr>
+  </table>
+
+  <h2>Limits</h2>
+  <table>
+    <tr><th>Store</th><th>Max reviews per app</th><th>Notes</th></tr>
+    <tr><td>Apple App Store</td><td>500</td><td>Only most recent reviews are publicly accessible</td></tr>
+    <tr><td>Google Play</td><td>500</td><td>Keyword search not supported — use package names directly</td></tr>
+  </table>
+
+  <h2>Pricing</h2>
+  <p><strong>$1.00 per 1,000 reviews.</strong> A run of 100 reviews costs about $0.10. No proxies or accounts needed — all compute costs included.</p>
+
+  <h2>More actors from dbott23</h2>
+  <div class="portfolio">
+    <a href="/trustpilot-reviews-scraper/">Trustpilot Reviews Scraper <span>Export Trustpilot reviews →</span></a>
+    <a href="/b2b-reviews-scraper/">B2B Reviews Scraper <span>G2 + Capterra + Trustpilot →</span></a>
+    <a href="/bluesky-posts-scraper/">Bluesky Posts Scraper <span>Search and export posts →</span></a>
+    <a href="/ai-citation-auditor/">AI Citation Auditor <span>Is your site cited by AI? →</span></a>
+    <a href="/ai-brand-visibility-tracker/">AI Brand Visibility Tracker <span>Does AI recommend your brand? →</span></a>
+  </div>
+</main>
+
+<footer>
+  Built by <a href="https://github.com/dbott23" target="_blank" rel="noopener">dbott23</a> &middot;
+  <a href="https://apify.com/dbott23/appstore-reviews-scraper" target="_blank" rel="noopener">Apify Store listing</a>
+</footer>
+
+</body>
+</html>

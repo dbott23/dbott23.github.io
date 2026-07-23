@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Scrape Trustpilot Reviews to CSV or JSON (No API Key)</title>
+<meta name="description" content="Export Trustpilot reviews in bulk using a no-code Apify actor. Search by company name or URL. Get ratings, review text, date, and verified badge — ready for CSV, JSON, or Excel.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://dbott23.github.io/trustpilot-reviews-scraper/">
+</head>
+<body>
+
+<header>
+  <a href="/">dbott23 / actors</a>
+  <span class="sep">/</span>
+  <a href="/trustpilot-reviews-scraper/">Trustpilot Reviews Scraper</a>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>How to scrape Trustpilot reviews to CSV or JSON</h1>
+    <p>Export Trustpilot reviews in bulk — no API key, no account, no code required. Search by company name or paste a Trustpilot URL. Get ratings, review text, author, date, and verified badge in one run.</p>
+    <a class="cta" href="https://apify.com/dbott23/trustpilot-reviews-scraper" target="_blank" rel="noopener">Try it free on Apify →</a>
+    <a class="cta-secondary" href="https://github.com/dbott23/trustpilot-reviews-scraper" target="_blank" rel="noopener">View source</a>
+  </div>
+
+  <h2>Why scrape Trustpilot?</h2>
+  <p>Trustpilot is one of the most-cited review platforms for consumer and B2B brands. Their official API is restricted and expensive. Scraping lets you:</p>
+  <ul>
+    <li>Monitor your brand reputation at scale without paying for the Trustpilot Business plan</li>
+    <li>Pull competitor reviews to understand what customers complain about</li>
+    <li>Feed reviews into sentiment analysis pipelines or AI models</li>
+    <li>Build a live review dashboard in Google Sheets or Airtable</li>
+  </ul>
+
+  <h2>Use cases</h2>
+  <div class="usecases">
+    <div class="usecase">
+      <strong>Reputation monitoring</strong>
+      <span>Schedule weekly runs to track new reviews and catch negative sentiment early</span>
+    </div>
+    <div class="usecase">
+      <strong>Competitor research</strong>
+      <span>Pull your competitor's 1-star reviews to find the feature gaps your product can win on</span>
+    </div>
+    <div class="usecase">
+      <strong>Sentiment analysis</strong>
+      <span>Feed review text into NLP models or LLMs to classify themes, extract pain points</span>
+    </div>
+    <div class="usecase">
+      <strong>Agency reporting</strong>
+      <span>Generate monthly review reports for clients without manually copying data</span>
+    </div>
+  </div>
+
+  <h2>What data you get</h2>
+  <p>One row per review, with these fields:</p>
+  <pre><code>{
+  "company":        "Spotify",
+  "platform":       "trustpilot",
+  "reviewer_name":  "Jane M.",
+  "rating":         5,
+  "title":          "Best music app out there",
+  "body":           "I've been a Premium subscriber for 4 years...",
+  "date":           "2026-06-15",
+  "verified":       true,
+  "review_url":     "https://www.trustpilot.com/reviews/abc123",
+  "product_url":    "https://www.trustpilot.com/review/spotify.com"
+}</code></pre>
+
+  <h2>How to run it</h2>
+  <ol>
+    <li>Go to the <a href="https://apify.com/dbott23/trustpilot-reviews-scraper" target="_blank" rel="noopener">Apify Store listing</a></li>
+    <li>Click <strong>Try for free</strong> (no credit card needed for your first runs)</li>
+    <li>Enter a company name (e.g. <code>Spotify</code>) or paste a Trustpilot URL</li>
+    <li>Set <strong>maxReviews</strong> (default: 100, max: 500 per run)</li>
+    <li>Click <strong>Start</strong> and download results as CSV, JSON, or Excel</li>
+  </ol>
+
+  <h2>Input options</h2>
+  <table>
+    <tr><th>Field</th><th>Required</th><th>Description</th></tr>
+    <tr><td><code>companies</code></td><td>✓</td><td>Company name(s) to search, or Trustpilot URLs</td></tr>
+    <tr><td><code>maxReviews</code></td><td></td><td>Max reviews per company (default 100, max 500)</td></tr>
+    <tr><td><code>sortBy</code></td><td></td><td><code>recency</code> or <code>relevance</code> (default: recency)</td></tr>
+    <tr><td><code>minRating</code></td><td></td><td>Only collect reviews at or above this star rating</td></tr>
+  </table>
+
+  <h2>Pricing</h2>
+  <p><strong>$1.00 per 1,000 reviews</strong> — pay only for what you collect. A typical run of 100 reviews costs about $0.10. All compute costs are included; you don't need your own proxies.</p>
+
+  <h2>Schedule it for weekly reports</h2>
+  <p>In the Apify console, go to <strong>Actors → Schedules → New schedule</strong>. Point it at this actor with your saved input and pick a weekly cadence. Connect the output to a Google Sheet or Slack webhook via Apify integrations to get automated alerts when new reviews come in.</p>
+
+  <h2>More actors from dbott23</h2>
+  <div class="portfolio">
+    <a href="/app-store-reviews-scraper/">App Store &amp; Google Play Reviews Scraper <span>iOS + Android reviews →</span></a>
+    <a href="/b2b-reviews-scraper/">B2B Reviews Scraper <span>G2 + Capterra + Trustpilot →</span></a>
+    <a href="/bluesky-posts-scraper/">Bluesky Posts Scraper <span>Search and export posts →</span></a>
+    <a href="/ai-citation-auditor/">AI Citation Auditor <span>Is your site cited by AI? →</span></a>
+    <a href="/ai-brand-visibility-tracker/">AI Brand Visibility Tracker <span>Does AI recommend your brand? →</span></a>
+  </div>
+</main>
+
+<footer>
+  Built by <a href="https://github.com/dbott23" target="_blank" rel="noopener">dbott23</a> &middot;
+  <a href="https://apify.com/dbott23/trustpilot-reviews-scraper" target="_blank" rel="noopener">Apify Store listing</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does ChatGPT Recommend Your Brand? Track AI Visibility vs. Competitors</title>
+<meta name="description" content="The AI Brand Visibility Tracker runs real buyer queries across ChatGPT, Perplexity, Gemini, and Claude to measure how often your brand is mentioned — and how that compares to competitors.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://dbott23.github.io/ai-brand-visibility-tracker/">
+</head>
+<body>
+
+<header>
+  <a href="/">dbott23 / actors</a>
+  <span class="sep">/</span>
+  <a href="/ai-brand-visibility-tracker/">AI Brand Visibility Tracker</a>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Does ChatGPT recommend your brand?</h1>
+    <p>Run real buyer-intent queries across ChatGPT, Perplexity, Gemini, and Claude. Measure how often your brand is mentioned, how early it appears, and what share of voice you hold vs. your competitors — with automatic week-over-week trend deltas.</p>
+    <a class="cta" href="https://apify.com/dbott23/ai-brand-visibility-tracker" target="_blank" rel="noopener">Try it free on Apify →</a>
+    <a class="cta-secondary" href="https://github.com/dbott23/ai-visibility-tracker" target="_blank" rel="noopener">View source</a>
+  </div>
+
+  <h2>Why track AI brand visibility?</h2>
+  <p>An estimated 30–40% of purchase research now starts with an AI assistant rather than Google. When a potential customer asks ChatGPT "what's the best project management tool for a startup?", your brand either gets recommended or it doesn't. Traditional SEO tools don't measure this.</p>
+  <ul>
+    <li>Know whether AI recommends you — not just whether you rank on Google</li>
+    <li>Measure share of voice vs. direct competitors across 4 AI engines</li>
+    <li>Track trends automatically — every run compares to the previous one</li>
+    <li>No API keys needed — all AI calls are made server-side and included in the price</li>
+  </ul>
+
+  <h2>Use cases</h2>
+  <div class="usecases">
+    <div class="usecase">
+      <strong>GEO monitoring</strong>
+      <span>Generative Engine Optimization — track your AI search presence the way you track organic rankings</span>
+    </div>
+    <div class="usecase">
+      <strong>Competitive intelligence</strong>
+      <span>See exactly which competitors AI recommends ahead of you — and at what rate</span>
+    </div>
+    <div class="usecase">
+      <strong>Agency reporting</strong>
+      <span>Add AI visibility scores to your monthly client reports — a differentiator no traditional SEO tool provides</span>
+    </div>
+    <div class="usecase">
+      <strong>Content strategy</strong>
+      <span>Identify which queries you're winning vs. losing in AI results and adjust your content accordingly</span>
+    </div>
+  </div>
+
+  <h2>What data you get</h2>
+  <p>One row per (brand × query × engine) check:</p>
+  <pre><code>{
+  "brand":               "Asana",
+  "engine":              "chatgpt",
+  "query":               "best project management tool for small teams",
+  "brand_mentioned":     true,
+  "mention_count":       2,
+  "position_score":      9,
+  "share_of_voice":      0.4,
+  "competitor_mentions": { "Trello": 2, "Monday.com": 1, "ClickUp": 0 },
+  "cited_domains":       ["g2.com", "blog.asana.com"],
+  "response_snippet":    "For small teams, Asana offers a generous free tier..."
+}</code></pre>
+
+  <p>Plus a <strong>SUMMARY</strong> with per-brand rollups and trend deltas:</p>
+  <pre><code>{
+  "Asana": {
+    "mention_rate":       0.67,
+    "avg_position_score": 7.5,
+    "trends": {
+      "mention_rate":       { "current": 0.67, "previous": 0.5,  "delta":  0.17 },
+      "avg_position_score": { "current": 7.5,  "previous": 6.0,  "delta":  1.5  },
+      "avg_share_of_voice": { "current": 0.42, "previous": 0.38, "delta":  0.04 }
+    }
+  }
+}</code></pre>
+
+  <h2>Key metrics explained</h2>
+  <table>
+    <tr><th>Metric</th><th>What it means</th></tr>
+    <tr><td><code>position_score</code></td><td>1–10. 10 = brand named first in the response. 1 = mentioned last. 0 = not mentioned.</td></tr>
+    <tr><td><code>share_of_voice</code></td><td>Brand mentions ÷ (brand + all competitor mentions). Higher = more dominant.</td></tr>
+    <tr><td><code>mention_rate</code></td><td>Fraction of checks where the brand was mentioned at all.</td></tr>
+    <tr><td><code>cited_domains</code></td><td>URLs the AI cited as sources — useful for understanding what content drives recommendations.</td></tr>
+  </table>
+
+  <h2>How to run it</h2>
+  <ol>
+    <li>Go to the <a href="https://apify.com/dbott23/ai-brand-visibility-tracker" target="_blank" rel="noopener">Apify Store listing</a></li>
+    <li>Click <strong>Try for free</strong></li>
+    <li>Enter your brand name and up to 5 competitor names</li>
+    <li>Enter 3–5 buyer-intent queries your customers ask AI assistants</li>
+    <li>Select engines: <code>chatgpt</code>, <code>perplexity</code>, <code>gemini</code>, <code>claude</code></li>
+    <li>Enable <code>trackTrends: true</code> (default) to get week-over-week deltas on every subsequent run</li>
+  </ol>
+
+  <h2>Pricing</h2>
+  <p>Pay per visibility check (brand × query × engine). Example: 1 brand + 3 competitors × 5 queries × 3 engines = 60 checks. No API keys needed — all upstream AI costs are included.</p>
+
+  <h2>More actors from dbott23</h2>
+  <div class="portfolio">
+    <a href="/ai-citation-auditor/">AI Citation Auditor <span>Is your site cited as a source by AI? →</span></a>
+    <a href="/trustpilot-reviews-scraper/">Trustpilot Reviews Scraper <span>Export Trustpilot reviews →</span></a>
+    <a href="/app-store-reviews-scraper/">App Store &amp; Google Play Reviews Scraper <span>iOS + Android reviews →</span></a>
+    <a href="/b2b-reviews-scraper/">B2B Reviews Scraper <span>G2 + Capterra + Trustpilot →</span></a>
+    <a href="/bluesky-posts-scraper/">Bluesky Posts Scraper <span>Search and export posts →</span></a>
+  </div>
+</main>
+
+<footer>
+  Built by <a href="https://github.com/dbott23" target="_blank" rel="noopener">dbott23</a> &middot;
+  <a href="https://apify.com/dbott23/ai-brand-visibility-tracker" target="_blank" rel="noopener">Apify Store listing</a>
+</footer>
+
+</body>
+</html>

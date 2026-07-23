@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrape G2, Capterra &amp; Trustpilot Reviews in One Run</title>
+<meta name="description" content="The B2B Reviews Scraper pulls reviews from G2, Capterra, and Trustpilot in a single run. Unified output schema — one row per review, ready for CSV or JSON export.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://dbott23.github.io/b2b-reviews-scraper/">
+</head>
+<body>
+
+<header>
+  <a href="/">dbott23 / actors</a>
+  <span class="sep">/</span>
+  <a href="/b2b-reviews-scraper/">B2B Reviews Scraper</a>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Scrape G2, Capterra, and Trustpilot reviews in one run</h1>
+    <p>Stop switching between three tabs. Pull reviews from G2, Capterra, and Trustpilot with a single actor run. One unified dataset, one row per review, ready to export as CSV or JSON.</p>
+    <a class="cta" href="https://apify.com/dbott23/b2b-reviews-scraper" target="_blank" rel="noopener">Try it free on Apify →</a>
+    <a class="cta-secondary" href="https://github.com/dbott23/b2b-reviews-scraper" target="_blank" rel="noopener">View source</a>
+  </div>
+
+  <h2>Why scrape B2B review platforms?</h2>
+  <p>G2, Capterra, and Trustpilot are the three most-cited review platforms for B2B software. None of them offer a free, unrestricted reviews API. This actor scrapes all three in a single run and normalises the data into a consistent schema — so you can analyse reviews across platforms in one spreadsheet.</p>
+  <ul>
+    <li>Monitor your own reputation across all three platforms at once</li>
+    <li>Pull competitor 1-star reviews to find product gaps for your battlecards</li>
+    <li>Build a unified review dashboard in Google Sheets or Airtable</li>
+    <li>Feed reviews into AI models for theme extraction and sentiment classification</li>
+  </ul>
+
+  <h2>What each platform gives you</h2>
+  <table>
+    <tr><th>Platform</th><th>What you get</th></tr>
+    <tr><td><strong>G2</strong></td><td>Rating, title, pros/cons, reviewer job title, company size, helpful votes, verified badge</td></tr>
+    <tr><td><strong>Capterra</strong></td><td>Rating, title, pros/cons, reviewer name, date</td></tr>
+    <tr><td><strong>Trustpilot</strong></td><td>Rating, title, full review body, reviewer name, date, verified badge</td></tr>
+  </table>
+
+  <h2>Use cases</h2>
+  <div class="usecases">
+    <div class="usecase">
+      <strong>Competitor research</strong>
+      <span>Pull 1-star reviews of competitors to surface the feature gaps your product can win on</span>
+    </div>
+    <div class="usecase">
+      <strong>Reputation monitoring</strong>
+      <span>Schedule weekly runs to catch new negative reviews across all three platforms</span>
+    </div>
+    <div class="usecase">
+      <strong>Sales battlecards</strong>
+      <span>Extract the most common complaints about competitors and paste them into battlecard templates</span>
+    </div>
+    <div class="usecase">
+      <strong>Agency reporting</strong>
+      <span>Generate monthly review dashboards for clients without manually exporting from three sites</span>
+    </div>
+  </div>
+
+  <h2>What data you get</h2>
+  <pre><code>{
+  "company":               "Asana",
+  "platform":              "g2",
+  "reviewer_name":         "Sarah K.",
+  "reviewer_title":        "Head of Operations",
+  "reviewer_company_size": "51-200 employees",
+  "rating":                4.5,
+  "title":                 "Best project management tool we've tried",
+  "body":                  "We moved from Jira and haven't looked back...",
+  "pros":                  "Timeline view, automation rules, clean UI.",
+  "cons":                  "Reporting could be more flexible.",
+  "date":                  "2025-04-12",
+  "verified":              true,
+  "helpful_count":         14,
+  "review_url":            "https://www.g2.com/reviews/asana-review-12345"
+}</code></pre>
+
+  <h2>Recipes</h2>
+
+  <h3>Pull only negative competitor reviews</h3>
+  <pre><code>{
+  "companies":            ["CompetitorA", "CompetitorB"],
+  "platforms":            ["g2", "capterra"],
+  "sortBy":               "lowest",
+  "minRating":            1,
+  "maxReviewsPerPlatform": 100
+}</code></pre>
+
+  <h3>Weekly reputation monitoring</h3>
+  <p>Set up a Schedule in the Apify console pointing at this actor with <code>sortBy: "recent"</code> and <code>maxReviewsPerPlatform: 20</code>. Connect the dataset to a Google Sheet via Apify integrations to get a live feed of new reviews.</p>
+
+  <h2>Input options</h2>
+  <table>
+    <tr><th>Field</th><th>Required</th><th>Description</th></tr>
+    <tr><td><code>companies</code></td><td>✓</td><td>Company or product names to search for</td></tr>
+    <tr><td><code>platforms</code></td><td></td><td><code>g2</code>, <code>capterra</code>, <code>trustpilot</code> (default: all three)</td></tr>
+    <tr><td><code>maxReviewsPerPlatform</code></td><td></td><td>Max reviews per company per platform (default 50, max 500)</td></tr>
+    <tr><td><code>sortBy</code></td><td></td><td><code>recent</code>, <code>helpful</code>, <code>highest</code>, <code>lowest</code></td></tr>
+    <tr><td><code>minRating</code></td><td></td><td>Only collect reviews at or above this star rating</td></tr>
+  </table>
+
+  <h2>Pricing</h2>
+  <p><strong>Pay per review collected.</strong> No subscription, no minimum. Run it once for a competitor deep-dive or schedule it weekly for ongoing monitoring.</p>
+
+  <h2>More actors from dbott23</h2>
+  <div class="portfolio">
+    <a href="/trustpilot-reviews-scraper/">Trustpilot Reviews Scraper <span>Trustpilot-only, faster →</span></a>
+    <a href="/app-store-reviews-scraper/">App Store &amp; Google Play Reviews Scraper <span>iOS + Android reviews →</span></a>
+    <a href="/bluesky-posts-scraper/">Bluesky Posts Scraper <span>Search and export posts →</span></a>
+    <a href="/ai-citation-auditor/">AI Citation Auditor <span>Is your site cited by AI? →</span></a>
+    <a href="/ai-brand-visibility-tracker/">AI Brand Visibility Tracker <span>Does AI recommend your brand? →</span></a>
+  </div>
+</main>
+
+<footer>
+  Built by <a href="https://github.com/dbott23" target="_blank" rel="noopener">dbott23</a> &middot;
+  <a href="https://apify.com/dbott23/b2b-reviews-scraper" target="_blank" rel="noopener">Apify Store listing</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Scrape Bluesky Posts by Keyword or User (No API Key)</title>
+<meta name="description" content="Search and export Bluesky posts by keyword, hashtag, or user profile. Get post text, engagement metrics, author info, and timestamps — no API key required.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://dbott23.github.io/bluesky-posts-scraper/">
+</head>
+<body>
+
+<header>
+  <a href="/">dbott23 / actors</a>
+  <span class="sep">/</span>
+  <a href="/bluesky-posts-scraper/">Bluesky Posts Scraper</a>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>How to scrape Bluesky posts by keyword or user</h1>
+    <p>Search and export Bluesky posts in bulk — by keyword, hashtag, or user profile. Get post text, likes, reposts, replies, author info, and timestamps. No API key needed.</p>
+    <a class="cta" href="https://apify.com/dbott23/bluesky-posts-scraper" target="_blank" rel="noopener">Try it free on Apify →</a>
+    <a class="cta-secondary" href="https://github.com/dbott23/bluesky-posts-scraper" target="_blank" rel="noopener">View source</a>
+  </div>
+
+  <h2>Why scrape Bluesky?</h2>
+  <p>Bluesky has grown rapidly as an alternative to X/Twitter and hosts a highly engaged technical and creator audience. Unlike X, Bluesky's public API is more accessible, but building your own scraper still takes time. This actor handles the pagination, rate limits, and data normalization for you.</p>
+  <ul>
+    <li>Track brand mentions and sentiment on a growing platform</li>
+    <li>Research trending topics and hashtags in your niche</li>
+    <li>Build datasets of posts for AI training or analysis</li>
+    <li>Monitor competitor activity or influencer content</li>
+  </ul>
+
+  <h2>Use cases</h2>
+  <div class="usecases">
+    <div class="usecase">
+      <strong>Brand monitoring</strong>
+      <span>Track mentions of your product or brand name across Bluesky in real time</span>
+    </div>
+    <div class="usecase">
+      <strong>Social research</strong>
+      <span>Collect posts on a topic for qualitative research or trend analysis</span>
+    </div>
+    <div class="usecase">
+      <strong>AI datasets</strong>
+      <span>Build labeled datasets from public posts for fine-tuning or classification</span>
+    </div>
+    <div class="usecase">
+      <strong>Influencer analysis</strong>
+      <span>Export a user's post history to analyse engagement and content patterns</span>
+    </div>
+  </div>
+
+  <h2>What data you get</h2>
+  <pre><code>{
+  "uri":         "at://did:plc:abc123/app.bsky.feed.post/xyz789",
+  "text":        "Bluesky is growing fast — 20M users and counting.",
+  "author":      "user.bsky.social",
+  "displayName": "Jane Doe",
+  "createdAt":   "2026-06-21T14:30:00Z",
+  "likeCount":   142,
+  "repostCount": 38,
+  "replyCount":  12,
+  "url":         "https://bsky.app/profile/user.bsky.social/post/xyz789",
+  "langs":       ["en"],
+  "hasMedia":    false
+}</code></pre>
+
+  <h2>How to run it</h2>
+  <ol>
+    <li>Go to the <a href="https://apify.com/dbott23/bluesky-posts-scraper" target="_blank" rel="noopener">Apify Store listing</a></li>
+    <li>Click <strong>Try for free</strong></li>
+    <li>Enter a keyword (e.g. <code>web scraping</code>), a handle (e.g. <code>user.bsky.social</code>), or a hashtag</li>
+    <li>Set the maximum number of posts to collect</li>
+    <li>Run and download as CSV, JSON, or Excel</li>
+  </ol>
+
+  <h2>Input options</h2>
+  <table>
+    <tr><th>Field</th><th>Description</th></tr>
+    <tr><td><code>searchQuery</code></td><td>Keyword or phrase to search for</td></tr>
+    <tr><td><code>userHandle</code></td><td>Bluesky handle to scrape posts from (e.g. <code>user.bsky.social</code>)</td></tr>
+    <tr><td><code>maxPosts</code></td><td>Maximum number of posts to collect per run</td></tr>
+    <tr><td><code>language</code></td><td>Filter by language code (e.g. <code>en</code>)</td></tr>
+  </table>
+
+  <h2>Pricing</h2>
+  <p><strong>$1.00 per 1,000 posts.</strong> A run of 500 posts costs about $0.50. No API credentials needed — all compute costs included.</p>
+
+  <h2>More actors from dbott23</h2>
+  <div class="portfolio">
+    <a href="/trustpilot-reviews-scraper/">Trustpilot Reviews Scraper <span>Export Trustpilot reviews →</span></a>
+    <a href="/app-store-reviews-scraper/">App Store &amp; Google Play Reviews Scraper <span>iOS + Android reviews →</span></a>
+    <a href="/b2b-reviews-scraper/">B2B Reviews Scraper <span>G2 + Capterra + Trustpilot →</span></a>
+    <a href="/ai-citation-auditor/">AI Citation Auditor <span>Is your site cited by AI? →</span></a>
+    <a href="/ai-brand-visibility-tracker/">AI Brand Visibility Tracker <span>Does AI recommend your brand? →</span></a>
+  </div>
+</main>
+
+<footer>
+  Built by <a href="https://github.com/dbott23" target="_blank" rel="noopener">dbott23</a> &middot;
+  <a href="https://apify.com/dbott23/bluesky-posts-scraper" target="_blank" rel="noopener">Apify Store listing</a>
+</footer>
+
+</body>
+</html>

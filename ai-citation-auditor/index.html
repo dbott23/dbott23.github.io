@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check if Your Website is Cited by ChatGPT, Perplexity &amp; Gemini</title>
+<meta name="description" content="The AI Citation Auditor checks whether your domain appears in the source citations returned by ChatGPT, Perplexity, Gemini, and Claude — and tracks how that changes over time.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://dbott23.github.io/ai-citation-auditor/">
+</head>
+<body>
+
+<header>
+  <a href="/">dbott23 / actors</a>
+  <span class="sep">/</span>
+  <a href="/ai-citation-auditor/">AI Citation Auditor</a>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Is your website cited by ChatGPT, Perplexity, or Gemini?</h1>
+    <p>When AI assistants answer questions, they cite websites as sources. This actor checks whether your domain appears in those citation lists — across ChatGPT, Perplexity, Gemini, and Claude — and tracks how your citation rate changes week over week.</p>
+    <a class="cta" href="https://apify.com/dbott23/ai-citation-auditor" target="_blank" rel="noopener">Try it free on Apify →</a>
+    <a class="cta-secondary" href="https://github.com/dbott23/ai-citation-auditor" target="_blank" rel="noopener">View source</a>
+  </div>
+
+  <h2>Why AI citations matter</h2>
+  <p>Being mentioned by AI is good. Being <em>cited as a source</em> is better.</p>
+  <p>When Perplexity or ChatGPT answers a buyer's question, it lists the URLs it used as evidence. Sites that appear in those citation lists get indirect traffic and, more importantly, signal to the AI that the content is authoritative. As more users switch from Google to AI-powered search, citation share is becoming as important as organic ranking.</p>
+  <ul>
+    <li>Find out which of your pages AI engines treat as authoritative sources</li>
+    <li>Discover which competitor pages are being cited instead of yours</li>
+    <li>Track whether your content improvements are changing your citation rate</li>
+    <li>Build a weekly "AI SEO" report for clients alongside traditional SEO metrics</li>
+  </ul>
+
+  <h2>How it differs from the AI Brand Visibility Tracker</h2>
+  <table>
+    <tr><th></th><th>AI Citation Auditor</th><th><a href="/ai-brand-visibility-tracker/">AI Brand Visibility Tracker</a></th></tr>
+    <tr><td>Measures</td><td>Domain <em>cited as a source</em></td><td>Brand <em>mentioned by name</em></td></tr>
+    <tr><td>Input</td><td>Domain names (e.g. <code>asana.com</code>)</td><td>Brand names + competitors</td></tr>
+    <tr><td>Best for</td><td>"Does AI link to us as evidence?"</td><td>"Does AI recommend us?"</td></tr>
+  </table>
+  <p>Run both together for a complete picture of your AI presence.</p>
+
+  <h2>Use cases</h2>
+  <div class="usecases">
+    <div class="usecase">
+      <strong>GEO auditing</strong>
+      <span>Measure your Generative Engine Optimization performance across 4 major AI engines</span>
+    </div>
+    <div class="usecase">
+      <strong>Content strategy</strong>
+      <span>Identify which pages earn citations and double down on that content format</span>
+    </div>
+    <div class="usecase">
+      <strong>Competitor research</strong>
+      <span>See which competitor pages are being cited for the queries you want to own</span>
+    </div>
+    <div class="usecase">
+      <strong>Agency reporting</strong>
+      <span>Add AI citation metrics to your monthly SEO reports — a differentiator clients love</span>
+    </div>
+  </div>
+
+  <h2>What data you get</h2>
+  <p>One row per (domain × query × engine) check:</p>
+  <pre><code>{
+  "domain":          "asana.com",
+  "engine":          "perplexity",
+  "query":           "best project management tool for small teams",
+  "cited":           true,
+  "citation_rank":   2,
+  "citation_url":    "https://asana.com/resources/project-management-guide",
+  "total_citations": 8,
+  "response_truncated": false
+}</code></pre>
+
+  <p>Plus a <strong>SUMMARY</strong> key-value with per-domain rollups and week-over-week trend deltas:</p>
+  <pre><code>{
+  "asana.com": {
+    "citation_rate": 0.67,
+    "avg_rank":      2.5,
+    "trends": {
+      "citation_rate": { "current": 0.67, "previous": 0.5, "delta": 0.17 },
+      "avg_rank":      { "current": 2.5,  "previous": 3.1, "delta": -0.6 }
+    }
+  }
+}</code></pre>
+
+  <h2>How to run it</h2>
+  <ol>
+    <li>Go to the <a href="https://apify.com/dbott23/ai-citation-auditor" target="_blank" rel="noopener">Apify Store listing</a></li>
+    <li>Click <strong>Try for free</strong></li>
+    <li>Enter your domain(s) and competitor domains</li>
+    <li>Enter the queries your customers ask AI assistants</li>
+    <li>Select engines: <code>chatgpt</code>, <code>perplexity</code>, <code>gemini</code>, <code>claude</code></li>
+    <li>Run and download results — or schedule weekly runs for trend tracking</li>
+  </ol>
+
+  <h2>Pricing</h2>
+  <p>Pay per citation check (domain × query × engine). Multiple domains share the same API call — auditing 5 domains costs the same API calls as auditing 1. No API keys needed; all engine costs are included.</p>
+
+  <h2>More actors from dbott23</h2>
+  <div class="portfolio">
+    <a href="/ai-brand-visibility-tracker/">AI Brand Visibility Tracker <span>Does AI recommend your brand? →</span></a>
+    <a href="/trustpilot-reviews-scraper/">Trustpilot Reviews Scraper <span>Export Trustpilot reviews →</span></a>
+    <a href="/app-store-reviews-scraper/">App Store &amp; Google Play Reviews Scraper <span>iOS + Android reviews →</span></a>
+    <a href="/b2b-reviews-scraper/">B2B Reviews Scraper <span>G2 + Capterra + Trustpilot →</span></a>
+    <a href="/bluesky-posts-scraper/">Bluesky Posts Scraper <span>Search and export posts →</span></a>
+  </div>
+</main>
+
+<footer>
+  Built by <a href="https://github.com/dbott23" target="_blank" rel="noopener">dbott23</a> &middot;
+  <a href="https://apify.com/dbott23/ai-citation-auditor" target="_blank" rel="noopener">Apify Store listing</a>
+</footer>
+
+</body>
+</html>
